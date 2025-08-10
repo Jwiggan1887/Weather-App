@@ -23,7 +23,7 @@ def index():
         else:
             weather = {'error': 'City not found'}
 
-    return render_template('index.html', weather=weather)
+    return render_template('WeatherApp.html', weather=weather)
 
 if __name__ == '__main__':
     app.run(debug=True)
