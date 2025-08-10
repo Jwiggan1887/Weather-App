@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>7-Day Weather Forecast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>7-Day Weather Forecast</h1>
+        <form method="post">
+            <input type="text" name="city" placeholder="Enter city name" required>
+            <button type="submit">Search</button>
+        </form>
+
+        {% if forecast %}
+            <h2>Forecast for {{ city }}</h2>
+            <div class="forecast">
+                {% for day in forecast %}
+                    <div class="day">
+                        <h3>{{ day.date }}</h3>
+                        <img src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png" alt="Weather Icon">
+                        <p>{{ day.description }}</p>
+                        <p>High: {{ day.temp_max }}°F | Low: {{ day.temp_min }}°F</p>
+                        <p>Humidity: {{ day.humidity }}%</p>
+                        <p>Precipitation: {{ day.pop }}%</p>
+                        <p>Air Quality Index: {{ day.aqi }}</p>
+                        <p>Sunrise: {{ day.sunrise }}</p>
+                        <p>Sunset: {{ day.sunset }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% elif error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
